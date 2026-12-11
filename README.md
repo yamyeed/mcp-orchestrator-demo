@@ -1,5 +1,8 @@
 # MCP Orchestrator Demo
 
+[![CI](https://github.com/yamyeed/mcp-orchestrator-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/yamyeed/mcp-orchestrator-demo/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 一个最小但可运行的多智能体 Harness：**3 个 MCP server + 1 个编排器 + 12 项不变量测试**。
 
 做这个东西是为了回答一个问题：**Agent 平台里，哪些判断该交给模型，哪些必须交给确定性代码。**
@@ -132,3 +135,7 @@ claude -p "查订单 SO-1003 和 SKU-A100 库存 50，判断能不能发货" \
 - **2026-12-07** 建立。3 个 MCP server + 编排器 + 12 项测试全过；已在 Claude Code 注册并实际驱动调用。
   第一处真 bug：审批流程先标 approved 再取单据，导致批准时查不到；已改为调用方先取行、跑完再落状态。
   第二处语义 bug：「订单不存在」误归 needs_human，会把噪音灌进人工队列；已改为 reject + 分级顺序前置。
+
+## License
+
+[MIT](LICENSE)
